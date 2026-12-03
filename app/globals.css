@@ -1,26 +1,93 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+:root{
+  --green: green;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--btn-color) var(--background);
 }
 
-body {
+/* WebKit (Chrome, Safari, Edge) */
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: var(--btn-color);
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--btn-color);
+  border-radius: 999px;
+  border: 2px solid var(--background); /* «воздух» вокруг ползунка */
+  background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
   background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-clip: padding-box;
 }
+
+*::-webkit-scrollbar-corner {
+  background: var(--btn-color);
+}
+
+
+
+.swiper-pagination {
+  position: static !important;
+  margin-top: 40px !important;
+}
+
+.swiper-pagination-bullet {
+  width: 10px !important;
+  height: 10px !important;
+  background: rgba(0, 0, 0, 0.438) !important;
+  opacity: 1 !important;
+  transition: all 0.3s ease ;
+}
+
+.swiper-pagination-bullet-active {
+  background: var(--btn-color) !important; 
+  width: 12px !important;
+  height: 12px !important;
+}
+
+.swiper-pagination-bullet:hover {
+  background: color-mix(in srgb, var(--btn-color) 90%, transparent) !important;
+}
+
+/* globals.css */
+
+.swiper-button-prev,
+.swiper-button-next {
+  width: 50px !important;
+  height: 50px !important;
+  padding: 10px;
+  border-radius: 100%;
+  background: var(--background-second) ;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--btn-color) !important;
+  transition: all 0.3s ease;
+}
+
+.swiper-button-prev:hover,
+.swiper-button-next:hover {
+  background: var(--btn-color);
+  color: var(--background) !important;
+  border-color: var(--btn-color) ;
+  transform: scale(1.05) !important;
+}
+
