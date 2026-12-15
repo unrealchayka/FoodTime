@@ -1,4 +1,4 @@
-import { Product } from "@/app/state/Products";
+import type { Product } from "@/app/types/PizzaProduct";
 
 export type OrderStatus = "delivered" | "on-way" | "cancelled";
 
@@ -15,22 +15,31 @@ export const mockOrders: Order[] = [
     id: "ORD-7391",
     date: "12 мая 2026, 18:45",
     status: "delivered",
-    total: 45.8,
+    total: 1149 + 279 * 2 + 199, // считаем руками или из корзины
     items: [
       {
-        id: 1,
-        title: "Spicy seasoned seafood noodles",
-        image: "/image1.jpg",
-        price: 2.29,
-        category: "Hot Dishes",
+        id: "11ed1efd9425cba93fdd30c21aede1b0",
+        title: "Гавайская",
+        image: "/dodo/025_Гавайская.png",
+        price: 375,
+        category: "pizza",
+        badge: "Хит",
+        quantity: 1,
+      },
+      {
+        id: "11ef3d89bc7e7b6b4af8f1bbea600570",
+        title: "Молочный коктейль с печеньем Орео",
+        image: "/dodo/127_Молочный_коктейль_с_печеньем_Орео.png",
+        price: 279,
+        category: "drinks",
         quantity: 2,
       },
       {
-        id: 16,
-        title: "Mango sticky rice",
-        image: "/image4.jpg",
-        price: 3.49,
-        category: "Dessert",
+        id: "11eeb9ae8386cffcb936e5374ed14650",
+        title: "Чизкейк Нью-Йорк",
+        image: "/dodo/157_Чизкейк_Нью-Йорк.png",
+        price: 199,
+        category: "desserts",
         quantity: 1,
       },
     ],
@@ -39,22 +48,32 @@ export const mockOrders: Order[] = [
     id: "ORD-7392",
     date: "14 мая 2026, 12:30",
     status: "on-way",
-    total: 12.58,
+    total: 649 + 89 * 2 + 165, // 649 + 178 + 165 = 992
     items: [
       {
-        id: 5,
-        title: "Grilled beef skewers with peppers",
-        image: "/image3.jpg",
-        price: 4.49,
-        category: "Grill",
+        id: "11f1cb88899129217d2d95ea5f9de490",
+        title: "Буба Пепперони Фреш",
+        image: "/dodo/004_Буба_Пепперони_Фреш.png",
+        price: 649,
+        category: "pizza",
+        action: true,
+        badge: "давай играть",
+        quantity: 1,
+      },
+      {
+        id: "11eca10baa50b7070578bebc47b85e20",
+        title: "2 соуса",
+        image: "/dodo/055_2_соуса.png",
+        price: 89,
+        category: "sauces",
         quantity: 2,
       },
       {
-        id: 8,
-        title: "Healthy noodle with spinach leaf",
-        image: "/image4.jpg",
-        price: 3.99,
-        category: "Soup",
+        id: "11ed34c8b728478196f53285cb7c2dd0",
+        title: "Добрый Кола",
+        image: "/dodo/131_Добрый_Кола.png",
+        price: 165,
+        category: "drinks",
         quantity: 1,
       },
     ],
@@ -63,14 +82,14 @@ export const mockOrders: Order[] = [
     id: "ORD-7388",
     date: "10 мая 2026, 20:15",
     status: "cancelled",
-    total: 8.97,
+    total: 399 * 3, // 1197
     items: [
       {
-        id: 2,
-        title: "Salted Pasta with mushroom sauce",
-        image: "/image2.jpg",
-        price: 2.69,
-        category: "Hot Dishes",
+        id: "11ebc74f8b5963217bb5645371d2db40",
+        title: "Чикен бомбони",
+        image: "/dodo/003_Чикен_бомбони.jpg",
+        price: 399,
+        category: "pizza",
         quantity: 3,
       },
     ],

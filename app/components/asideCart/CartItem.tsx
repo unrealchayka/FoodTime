@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Minus, Plus, Trash2 } from "lucide-react";
-import { Product } from "@/app/state/Products";
+import { Product } from "@/app/types/PizzaProduct";
 import { useCart } from "@/app/state/Cart";
 
 export default function CartItem(product: Product) {

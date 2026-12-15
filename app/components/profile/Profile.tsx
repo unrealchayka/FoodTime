@@ -13,7 +13,7 @@ import {
   Award,
 } from "lucide-react";
 import { UserProfile } from "@/app/data/profile";
-import { Product } from "@/app/state/Products";
+import { Product } from "@/app/types/PizzaProduct";
 
 interface ProfileProps {
   profile: UserProfile;

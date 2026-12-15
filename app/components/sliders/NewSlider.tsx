@@ -7,7 +7,7 @@ import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 import "swiper/css/effect-coverflow";
-import { Product } from "@/app/state/Products";
+import { Product } from "@/app/types/PizzaProduct";
 
 interface Props {
   products: Product[];
