@@ -12,7 +12,7 @@ export default function ProductCard(product: Product) {
   );
 
   return (
-    <div className="bg-(--background-second) rounded-xl flex flex-col items-center pb-6 w-full max-w-[320px] relative mb-30 lg:mb-40">
+    <div className="bg-(--background-second) rounded-xl flex flex-col items-center  pb-6 w-80 sm:w-100 md:w-70 lg:w-90 relative mb-30 lg:mb-40">
       <div className="w-40 h-40 md:w-48 md:h-48 xl:w-56 xl:h-56 flex justify-center items-center overflow-hidden rounded-full -translate-y-1/2 absolute top-0">
         <Image
           src={product.image}
@@ -33,7 +33,7 @@ export default function ProductCard(product: Product) {
         </p>
       </div>
 
-      <div className="flex gap-4 justify-center w-full px-6 mt-4">
+      <div className="flex gap-4 justify-center w-full px-6 mt-10 mb-5">
         <p className="text-xl md:text-2xl text-(--text-muted)">$ {product.price}</p>
         
         <AnimatePresence mode="wait" initial={false}>

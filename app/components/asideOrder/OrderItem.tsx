@@ -1,33 +1,26 @@
 import React from "react";
 import Image from "next/image";
 import { Trash2 } from "lucide-react";
+import { CartItem } from "@/app/state/Cart";
 
-interface Props {
-  title: string;
-  price: string;
-  comment: string;
-  count: number;
-  image: string;
-}
-
-export default function OrderItem({ title, price, comment, count, image }: Props) {
+export default function OrderItem({ id, title, image,  price, quantity}: CartItem) {
   return (
     <div className="flex gap-3 bg-(--btn-color)/10 p-3 md:p-4 rounded-xl">
       <div className="flex-1">
         <div className="flex items-center gap-3 mb-2 md:mb-3">
           <div className="w-12 h-12 md:w-15 md:h-15 relative shrink-0">
             <Image
-              src="/image1.jpg"
+              src={image}
               className="rounded-full object-cover"
               fill
               alt={title || "Product"}
             />
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-sm md:text-base text-(--text) truncate font-medium">Pizza title</p>
-            <p className="text-xs md:text-base text-(--text-muted)">$ 2.9</p>
+            <p className="text-sm md:text-base text-(--text) truncate font-medium">{title}</p>
+            <p className="text-xs md:text-base text-(--text-muted)">{price}</p>
           </div>
-          <div className="text-xl md:text-2xl font-bold text-(--text)">{count}</div>
+          <div className="text-xl md:text-2xl font-bold text-(--text)">{quantity}</div>
         </div>
         <div className="flex items-center gap-3 md:gap-5">
           <input

@@ -36,10 +36,9 @@ export default function RootLayout({
 
         {/* Обертка для контента и футера */}
         {/* ml-25 только для десктопа. pb-24 для мобилки, чтобы меню не перекрывало футер */}
-        <div className="md:ml-25 pb-24 md:pb-0 flex-1 flex flex-col">
-          <main className="flex-1 min-w-0">{children}</main>
+          <main>{children}</main>
           <Footer />
-        </div>
+
 
         {/* Оверлеи (корзина, заказ) */}
         <AsideCart />

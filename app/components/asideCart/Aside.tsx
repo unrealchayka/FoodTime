@@ -31,24 +31,13 @@ export default function AsideCart() {
     };
   }, [isOpen, close]);
 
-  useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
-    }
-    return () => {
-      document.body.style.overflow = "unset";
-    };
-  }, [isOpen]);
-
   return (
     <motion.div
       ref={cartRef}
       initial={{ x: "100%" }}
       animate={{ x: isOpen ? 0 : "100%" }}
       transition={{ type: "spring", stiffness: 300, damping: 30 }}
-      className="flex flex-col fixed top-0 z-50 lg:w-120 h-screen bg-(--background-second) right-0 rounded-l-none md:rounded-l-2xl shadow-2xl"
+      className="flex flex-col fixed top-0 z-50 lg:w-120 h-screen bg-(--background-second) right-0 border-l-2 border-y-2 border-(--btn-color)/50 rounded-l-none md:rounded-l-2xl shadow-2xl"
     >
       <X
         size={30}

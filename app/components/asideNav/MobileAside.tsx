@@ -65,7 +65,7 @@ function MobileAsideBtn() {
       
       <motion.div
         layoutId="mobile-aside-orange"
-        className="w-14 h-14 bg-(--btn-color) rounded-full z-10 shadow-lg shadow-black/20"
+        className="w-13 h-13 bg-(--btn-color) rounded-full z-10 shadow-lg shadow-black/20"
       />
     </motion.div>
   );

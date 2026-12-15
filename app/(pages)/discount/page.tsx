@@ -1,10 +1,10 @@
 "use client";
 import { useRef } from "react";
-import HistorySlider from "../components/sliders/HistorySlider";
-import RadialSlider from "../components/sliders/NewSlider";
-import Title from "../components/tItle/Title";
-import { useProducts } from "../state/Products";
-import PromoSection from "../components/promo/Promo";
+import HistorySlider from "../../components/sliders/HistorySlider";
+import RadialSlider from "../../components/sliders/NewSlider";
+import Title from "../../components/tItle/Title";
+import { useProducts } from "../../state/Products";
+import PromoSection from "../../components/promo/Promo";
 
 export default function Discount() {
   const paginationA = useRef<HTMLDivElement>(null);
@@ -12,7 +12,7 @@ export default function Discount() {
   const products = useProducts((state) => state.products);
 
   return (
-    <section className="w-full pt-10 px-4 lg:px-10 overflow-hidden">
+    <section className="container mx-auto pl-4 md:pl-30 md:pt-10 pr-4 md:pr-10 py-5 w-full">
       <div>
         <div>
           <Title title="Новинки и акции !" className="text-3xl md:text-5xl" />

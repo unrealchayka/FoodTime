@@ -8,6 +8,7 @@ import { useDebounce } from "./components/hooks/useDebounce";
 import Loader from "./components/loader/Loader";
 import { Search, ShoppingCart } from "lucide-react";
 import { selectTotalItems, useCart, useCartWindow } from "./state/Cart";
+import Link from "next/link";
 
 export const categories: Category[] = [
   "All",
@@ -44,24 +45,30 @@ export default function Home() {
   }, [debouncedValue, setSearchQuery]);
 
   return (
-    <motion.div
-      initial={{ width: "100%" }}
-      // pl-0 на мобилке, pl-35 на десктопе. pr-4 на мобилке, pr-10 на десктопе.
-      // Убрали жесткую ширину 70%, чтобы на мобилке контент не сжимался.
-      className="relative pl-4 md:pl-10 md:pt-5 pr-4 md:pr-10 py-5 w-full"
-      animate={{ width: isOpen ? "100%" : "auto" }} 
-      transition={{ duration: 0.3 }}
+    <div
+      className="container m-auto pl-4 md:pl-30 md:pt-10 pr-4 md:pr-10 py-5 w-full"
     >
-      {/* Шапка: на мобилке колонка, на десктопе строка */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 md:gap-5">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-2 md:gap-3">
         <div className="flex-1 w-full">
-          <h1 className="text-[40px] font-bold text-(--text)">Jaegar Resto</h1>
-          <p className="text-base md:text-xl text-(--text-muted)">Tuesday, 2 Feb 2026</p>
+          <Link href="/" className="inline-flex items-center gap-3 mb-2">
+            <div className="w-11 h-11 rounded-xl bg-(--btn-color) flex items-center justify-center text-(--background) font-black text-xl">
+              F
+            </div>
+            <span className="text-2xl font-bold text-(--text)">
+              Food<span style={{ color: "var(--btn-color)" }}>Time</span>
+            </span>
+          </Link>
+          <p className="text-base text-(--text-muted)">
+            Tuesday, 2 Feb 2026
+          </p>
         </div>
 
         <div className="flex items-center gap-4 w-full md:w-auto justify-between md:justify-end">
           <div className="relative flex gap-2 items-center flex-1 md:flex-initial">
-            <Search className="text-(--text) hover:text-(--btn-color) transition-colors cursor-pointer shrink-0" size={20} />
+            <Search
+              className="text-(--text) hover:text-(--btn-color) transition-colors cursor-pointer shrink-0"
+              size={20}
+            />
             <input
               id="main-search"
               name="main-search"
@@ -96,7 +103,9 @@ export default function Home() {
             onClick={() => setCategory(category)}
             key={category}
             className={`relative text-lg md:text-xl cursor-pointer transition-colors pb-2 ${
-              category === selectedCategory ? "text-(--btn-color)" : "text-(--text)"
+              category === selectedCategory
+                ? "text-(--btn-color)"
+                : "text-(--text)"
             }`}
           >
             {category}
@@ -106,7 +115,9 @@ export default function Home() {
       </ul>
 
       <div className="flex justify-between items-center">
-        <h1 className="text-2xl md:text-[30px] mb-10 py-6 md:py-10 text-(--text)">Choice Dishes</h1>
+        <h1 className="text-2xl md:text-[30px] mb-10 py-6 md:py-10 text-(--text)">
+          Choice Dishes
+        </h1>
       </div>
 
       {isLoading ? (
@@ -116,7 +127,7 @@ export default function Home() {
       ) : (
         <MainMenu />
       )}
-    </motion.div>
+    </div>
   );
 }
 

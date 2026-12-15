@@ -1,7 +1,7 @@
 'use client'
-import Profile from "../components/profile/Profile";
-import { mockProfile } from "../data/profile";
-import { useProducts } from "../state/Products";
+import Profile from "../../components/profile/Profile";
+import { mockProfile } from "../../data/profile";
+import { useProducts } from "../../state/Products";
 
 export default function Discount() {
   const products = useProducts((s) => s.products);

@@ -40,15 +40,15 @@ export default function Settings() {
   };
 
   return (
-    <section className="w-full py-10">
+    <section className="w-full">
       <div className="mb-8">
         <h2 className="text-3xl font-bold text-(--text)">Настройки</h2>
         <p className="text-(--text-muted) mt-2">Управляйте внешним видом, уведомлениями и безопасностью</p>
       </div>
 
-      <div className="flex flex-col md:flex-row gap-6">
+      <div className="flex flex-col xl:flex-row gap-6">
         <nav className="w-full md:w-64 shrink-0">
-          <div className="flex md:flex-col gap-1 overflow-x-auto md:overflow-visible pb-2 md:pb-0">
+          <div className="flex xl:flex-col gap-1 overflow-x-auto md:overflow-visible pb-2 md:pb-0">
             {tabs.map((tab) => {
               const Icon = tab.icon;
               const isActive = activeTab === tab.id;
@@ -56,7 +56,7 @@ export default function Settings() {
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`relative flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-colors whitespace-nowrap ${
+                  className={`relative flex items-center gap-3 px-2 py-1 text-sm font-medium transition-colors whitespace-nowrap ${
                     isActive
                       ? "text-(--background)"
                       : "text-(--text-muted) hover:text-(--text) hover:bg-white/5"
@@ -65,7 +65,7 @@ export default function Settings() {
                   {isActive && (
                     <motion.div
                       layoutId="active-tab"
-                      className="absolute inset-0 bg-(--btn-color) rounded-xl -z-10"
+                      className="absolute inset-0 bg-(--btn-color) rounded -z-10"
                       transition={{ type: "spring", stiffness: 400, damping: 30 }}
                     />
                   )}
@@ -117,7 +117,7 @@ function AppearanceTab() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3  xl:grid-cols-4 gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-3  xl:grid-cols-4 gap-3">
         {(Object.values(themes) as (typeof themes)[ThemeName][]).map((t) => {
           const isActive = theme === t.name;
           return (

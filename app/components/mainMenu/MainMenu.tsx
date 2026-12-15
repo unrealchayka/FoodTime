@@ -24,7 +24,7 @@ export default function MainMenu() {
     <div className="w-full">
       <motion.div
         layout
-        className="grid gap-3 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 pt-10 md:pt-20 relative"
+        className="flex flex-wrap justify-center gap-10 w-full mt-30"
       >
         {filteredProducts.length > 0 ? (
           filteredProducts.map((product) => (
@@ -37,7 +37,6 @@ export default function MainMenu() {
                 duration: 0.2,
               }}
               whileInView={{ opacity: 1, scale: 1 }}
-              className="w-full flex justify-center"
             >
               <ProductCard
                 id={product.id}

@@ -19,11 +19,9 @@ export default function AsideOrder() {
     };
     if (isActive) {
       document.addEventListener("mousedown", handleClickOutside);
-      document.body.style.overflow = "hidden";
     }
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
-      document.body.style.overflow = "unset";
     };
   }, [isActive, close]);
 
@@ -40,7 +38,7 @@ export default function AsideOrder() {
       initial={{ x: "100%" }}
       animate={{ x: isActive ? "0%" : "100%" }}
       transition={{ type: "spring", stiffness: 300, damping: 30 }}
-      className="fixed top-0 z-50 w-full md:w-[80%] lg:w-120 h-dvh bg-(--background-second) right-0 rounded-l-none md:rounded-l-[20px] shadow-2xl overflow-hidden"
+      className="fixed top-0 z-50 w-full md:w-[80%] lg:w-120 h-dvh bg-(--background-second) right-0 rounded-l-none md:rounded-l-2xl shadow-2xl overflow-hidden"
     >
       <div className="relative w-full h-full">
         <AnimatePresence initial={false} mode="wait">

@@ -43,10 +43,10 @@ const itemVariants = {
 
 export default function OrderHistory({ orders }: { orders: Order[] }) {
   return (
-    <section className="w-full max-w-5xl mx-auto py-10 px-4">
+    <section className="w-full max-w-5xl mx-auto py-5 px-2">
       <div className="mb-8">
-        <h2 className="text-3xl font-bold text-(--text)">История заказов</h2>
-        <p className="text-(--text-muted) mt-2">Все ваши прошлые заказы в одном месте</p>
+        <h2 className="text-2xl md:text-3xl font-bold text-(--text)">История заказов</h2>
+        <p className="text-(--text-muted) text-md md:text-xl mt-2">Все ваши прошлые заказы в одном месте</p>
       </div>
 
       <motion.div
@@ -66,9 +66,9 @@ export default function OrderHistory({ orders }: { orders: Order[] }) {
             >
               <div className="flex flex-wrap items-center justify-between gap-4 mb-5 pb-5 border-b border-white/5">
                 <div>
-                  <div className="flex items-center gap-3 mb-1">
-                    <h3 className="text-lg font-bold text-(--text)">{order.id}</h3>
-                    <div className={`flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold ${statusConfig[order.status].bg} ${statusConfig[order.status].color}`}>
+                  <div className="flex items-center gap-1 mb-1">
+                    <h3 className="text-md font-bold text-(--text)">{order.id}</h3>
+                    <div className={`flex items-center gap-1.5 px-1.5 py-1 rounded-md text-xs font-semibold ${statusConfig[order.status].bg} ${statusConfig[order.status].color}`}>
                       <StatusIcon size={14} />
                       {statusConfig[order.status].label}
                     </div>
