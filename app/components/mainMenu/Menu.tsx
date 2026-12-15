@@ -2,7 +2,7 @@
 import { useProducts } from "@/app/state/Products";
 import ProductCard from "./ProductCard";
 import { motion } from "framer-motion";
-import { CATEGORIES } from "../header/Header";
+import { CATEGORIES } from "../header/CategoryTabs";
 import UnderLine from "../underLine/UnderLine";
 
 export default function MainMenu() {

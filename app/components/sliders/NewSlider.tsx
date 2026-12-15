@@ -15,8 +15,13 @@ interface Props {
 }
 
 export default function NewSlider({ products, paginationEl }: Props) {
+  // только новинки
+  const newProducts = products.filter((p) => p.new === true);
+
   const [activeIndex, setActiveIndex] = useState(0);
-  const countProduct = products.length;
+  const countProduct = newProducts.length;
+
+  if (countProduct === 0) return null; // нечего показывать
 
   return (
     <Swiper
@@ -32,8 +37,8 @@ export default function NewSlider({ products, paginationEl }: Props) {
       centeredSlides
       initialSlide={Math.floor(countProduct / 2)}
       speed={700}
-      loop
-      loopAdditionalSlides={5}
+      loop={countProduct > 2} // loop ломается при 1-2 слайдах
+      loopAdditionalSlides={Math.max(5, countProduct)}
       effect="coverflow"
       coverflowEffect={{ rotate: 10, stretch: 50, depth: 100, scale: 0.9 }}
       navigation
@@ -46,10 +51,12 @@ export default function NewSlider({ products, paginationEl }: Props) {
         }
       }}
       onSlideChange={(swiper) => setActiveIndex(swiper.realIndex)}
-      onSwiper={(swiper) => setActiveIndex(swiper.realIndex >= 0 ? swiper.realIndex : 0)}
+      onSwiper={(swiper) =>
+        setActiveIndex(swiper.realIndex >= 0 ? swiper.realIndex : 0)
+      }
       className="pb-10"
     >
-      {products.map((product, i) => (
+      {newProducts.map((product, i) => (
         <SwiperSlide key={product.id}>
           <NewCard product={product} isActive={i === activeIndex} />
         </SwiperSlide>

@@ -12,7 +12,7 @@ export default function ProductCard(product: Product) {
   );
 
   return (
-    <div className="bg-(--background-second) w-72 mx-auto min-[600px]:w-full rounded-xl flex flex-col items-center relative">
+    <div className="bg-(--background-second) mx-auto  rounded-xl flex flex-col items-center relative">
       <div className="w-50 xl:w-56 xl:h-56 rounded-full -translate-y-1/2 absolute top-0">
         <Image
           src={product.image}

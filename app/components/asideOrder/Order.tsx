@@ -1,7 +1,7 @@
 "use client";
 import { useOrderBtnStore } from "@/app/state/Order";
 import { motion } from "framer-motion";
-import { MoveLeft, Plus } from "lucide-react";
+import { MoveLeft, Plus, X } from "lucide-react";
 import OrderItem from "./OrderItem";
 import { useCart } from "@/app/state/Cart";
 
@@ -12,15 +12,15 @@ export default function Order({ onNext }: { onNext: () => void }) {
   const typeOrders = ["Dine in", "To go", "Delivery"];
 
   return (
-    <motion.div className="w-full h-full bg-(--background-second) flex flex-col pl-8 pr-3 pt-8 text-(--text) border-r border-(--text-muted)/40 rounded-l-none md:rounded-l-[20px]">
+    <motion.div className="w-full h-full bg-(--background-second) flex flex-col p-4 text-(--text) rounded-l-none md:rounded-l-[20px]">
       <motion.div
         initial={{ opacity: 0 }}
         transition={{ delay: 0.3 }}
         animate={{ opacity: isActive ? 1 : 0 }}
       >
-        <MoveLeft
-          className="absolute top-4 left-4 md:top-5 md:left-5 cursor-pointer hover:text-(--btn-color) transition-colors z-10"
-          size={28}
+        <X
+          size={30}
+          className="absolute z-10 top-5 right-5 text-(--btn-color) cursor-pointer"
           onClick={close}
         />
       </motion.div>
@@ -61,7 +61,9 @@ export default function Order({ onNext }: { onNext: () => void }) {
       </div>
 
       <div className="flex flex-col gap-3 md:gap-5 pt-6 md:pt-10">
-        <p className="text-(--text-muted) text-[12px]">Перед оплатой проверьте корзину и напишите предпочтения к блюдам</p>
+        <p className="text-(--text-muted) text-[12px]">
+          Перед оплатой проверьте корзину и напишите предпочтения к блюдам
+        </p>
         <div className="flex justify-between text-sm md:text-base">
           <p className="text-(--text-muted)">Discount</p>
           <p>$0</p>
