@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { Product } from "./Products";
+import type { Product } from "../types/PizzaProduct";
 
 interface CartInterface {
   isOpen: boolean;
@@ -15,10 +15,9 @@ export interface CartItem extends Product {
 
 interface CartState {
   cart: CartItem[];
-  countCart: number;
   addToCart: (product: Product, type?: "plus" | "minus") => void;
-  removeFromCart: (id: number) => void;
-  decreaseQuantity: (id: number) => void;
+  removeFromCart: (id: string) => void;
+  decreaseQuantity: (id: string) => void;
   clearCart: () => void;
 }
 
@@ -33,21 +32,21 @@ export const useCart = create<CartState>()(
   persist(
     (set) => ({
       cart: [],
-      countCart: 0,
 
       addToCart: (product, type = "plus") =>
         set((state) => {
           const existing = state.cart.find((item) => item.id === product.id);
 
+          // Нет в корзине
           if (!existing) {
-            if (type === "minus") return {};
+            if (type === "minus") return state; // уменьшать нечего
             return { cart: [...state.cart, { ...product, quantity: 1 }] };
           }
 
-          // --- "minus" ---
+          // "minus"
           if (type === "minus") {
             if (existing.quantity <= 1) {
-              // при нуле — удаляем объект целиком
+              // при нуле — удаляем позицию
               return {
                 cart: state.cart.filter((item) => item.id !== product.id),
               };
@@ -61,7 +60,7 @@ export const useCart = create<CartState>()(
             };
           }
 
-          // --- "plus" (по умолчанию) ---
+          // "plus" (по умолчанию)
           return {
             cart: state.cart.map((item) =>
               item.id === product.id
@@ -79,7 +78,7 @@ export const useCart = create<CartState>()(
       decreaseQuantity: (id) =>
         set((state) => {
           const existing = state.cart.find((item) => item.id === id);
-          if (!existing) return {};
+          if (!existing) return state;
 
           if (existing.quantity === 1) {
             return { cart: state.cart.filter((item) => item.id !== id) };

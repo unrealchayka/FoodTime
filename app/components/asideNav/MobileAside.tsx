@@ -1,5 +1,5 @@
 "use client";
-import { IAside } from "../../type/Aside";
+import { IAside } from "../../types/Aside";
 import { BadgePercent, House, RotateCcwClock, Settings, User } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";

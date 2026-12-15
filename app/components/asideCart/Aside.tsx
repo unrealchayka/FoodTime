@@ -24,10 +24,13 @@ export default function AsideCart() {
 
     if (isOpen) {
       document.addEventListener("mousedown", handleClickOutside);
+      document.body.classList.add('overflow-y-hidden')
     }
 
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
+      document.body.classList.remove('overflow-y-hidden')
+
     };
   }, [isOpen, close]);
 
@@ -37,7 +40,7 @@ export default function AsideCart() {
       initial={{ x: "100%" }}
       animate={{ x: isOpen ? 0 : "100%" }}
       transition={{ type: "spring", stiffness: 300, damping: 30 }}
-      className="flex flex-col fixed top-0 z-50 lg:w-120 h-screen bg-(--background-second) right-0 border-l-2 border-y-2 border-(--btn-color)/50 rounded-l-none md:rounded-l-2xl shadow-2xl"
+      className="fixed top-0 z-50 w-full md:w-[80%] lg:w-120 h-dvh bg-(--background-second) right-0 rounded-l-none md:rounded-l-2xl shadow-2xl overflow-hidden"
     >
       <X
         size={30}

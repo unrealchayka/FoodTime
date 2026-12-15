@@ -1,5 +1,5 @@
 "use client";
-import { IAside } from "../../type/Aside";
+import { IAside } from "../../types/Aside";
 import Image from "next/image";
 import {
   BadgePercent,
