@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import { Nunito } from "next/font/google";
 import "./globals.css";
 import AsideNav from "./components/asideNav/Aside";
-import MobileAside from "./components/asideNav/MobileAside"; // <-- Добавили мобильное меню
+import MobileAside from "./components/asideNav/MobileAside";
 import AsideOrder from "./components/asideOrder/Aside";
 import AsideCart from "./components/asideCart/Aside";
 import ThemeProvider from "./components/Theme/ThemeProvidet";
 import Footer from "./components/footer/Footer";
+import ModalHost from "./components/modals/ModalHost";
 
 const nunito = Nunito({
   variable: "--font-nunito",
@@ -26,6 +27,7 @@ export default function RootLayout({
   return (
     <html lang="ru" className={`${nunito.variable} antialiased`}>
       <body className="bg-(--background) font-(--font-nunito) min-h-screen flex flex-col">
+        {/* Десктопный сайдбар (скрыт на мобилках через класс внутри AsideNav) */}
         <ThemeProvider />
 
         {/* Десктопный сайдбар (скрыт на мобилках через класс внутри AsideNav) */}
@@ -34,8 +36,8 @@ export default function RootLayout({
         {/* Мобильный нижний сайдбар (скрыт на десктопе через md:hidden) */}
         <MobileAside />
 
-        {/* Обертка для контента и футера */}
-        {/* ml-25 только для десктопа. pb-24 для мобилки, чтобы меню не перекрывало футер */}
+      
+        
           <main>{children}</main>
           <Footer />
 
@@ -43,6 +45,9 @@ export default function RootLayout({
         {/* Оверлеи (корзина, заказ) */}
         <AsideCart />
         <AsideOrder />
+
+        {/* Модальные окна */}
+        <ModalHost />
       </body>
     </html>
   );

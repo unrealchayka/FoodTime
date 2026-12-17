@@ -4,10 +4,12 @@ import ProductCard from "./ProductCard";
 import { motion } from "framer-motion";
 import { CATEGORIES } from "../header/CategoryTabs";
 import UnderLine from "../underLine/UnderLine";
+import { useModal } from "@/app/state/Modal";
 
 export default function MainMenu() {
   const products = useProducts((s) => s.products);
   const selectedCategory = useProducts((s) => s.selectedCategory);
+  const open = useModal((state) => state.open);
 
   const visibleCategories =
     selectedCategory === "all"
@@ -33,6 +35,7 @@ export default function MainMenu() {
                   key={product.id}
                   layout
                   initial={{ opacity: 0, scale: 0.9 }}
+                  onClick={() => open("product", { productId: product.id })}
                   transition={{
                     layout: { type: "spring", stiffness: 300, damping: 30 },
                     duration: 0.2,

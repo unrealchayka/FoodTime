@@ -2,13 +2,13 @@
 
 import { selectTotalItems, useCart, useCartWindow } from "@/app/state/Cart";
 import { Search, ShoppingCart } from "lucide-react";
-import Link from "next/link";
 import CategoryTabs from "./CategoryTabs";
-import SearchModal from "../Modals/SearchModal";
 import Logo from "../Other/Logo";
+import { useModal } from "@/app/state/Modal";
 
 export default function Header() {
   const cartItems = useCart((state) => state);
+  const open = useModal((s) => s.open);
 
   const countCart = selectTotalItems(cartItems);
   const toggle = useCartWindow((state) => state.toggle);
@@ -18,7 +18,7 @@ export default function Header() {
       <div className="flex justify-between items-center gap-2 md:gap-3">
         <Logo />
         <div className="flex items-center gap-4 w-full justify-end">
-            <SearchModal />
+          <Search className="text-(--text)" onClick={() => open("search")}/>
           <div className="relative shrink-0">
             <ShoppingCart
               className="text-(--text) hover:text-(--btn-color) transition-colors cursor-pointer"
