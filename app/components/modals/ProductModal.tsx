@@ -1,11 +1,14 @@
 "use client";
 
 import { useEffect, useMemo } from "react";
-import { X } from "lucide-react";
+import { Minus, Plus, X } from "lucide-react";
 import Image from "next/image";
 import { useProducts } from "@/app/state/Products";
 import { useModal } from "@/app/state/Modal";
 import ProductSlider from "../sliders/ProductSlider";
+import { AnimatePresence } from "framer-motion";
+import { motion } from "motion/react";
+import { useCart } from "@/app/state/Cart";
 
 interface ProductModalProps {
   productId: string;
@@ -13,6 +16,11 @@ interface ProductModalProps {
 
 export default function ProductModal({ productId }: ProductModalProps) {
   const close = useModal((s) => s.close);
+
+  const addToCart = useCart((state) => state.addToCart);
+  const quantity = useCart(
+    (state) => state.cart.find((item) => item.id === productId)?.quantity ?? 0,
+  );
 
   const products = useProducts((s) => s.products);
 
@@ -29,7 +37,6 @@ export default function ProductModal({ productId }: ProductModalProps) {
       .slice(0, 10);
   }, [products, product]);
 
- 
   // Если товар не найден — закрываем модалку
   useEffect(() => {
     if (!product) close();
@@ -40,101 +47,140 @@ export default function ProductModal({ productId }: ProductModalProps) {
   return (
     <div
       onClick={(e) => e.stopPropagation()}
-      className="relative flex flex-col w-[calc(100vw-1rem)] sm:w-[90vw] md:w-auto md:min-w-160 lg:min-w-190 max-w-5xl max-h-[85vh] md:max-h-[80vh] rounded-2xl p-4 border border-(--text)/50 bg-(--background) shadow-2xl overflow-hidden"
+      className="fixed flex flex-col justify-between top-[50%] overflow-y-auto left-[50%] z-100 translate-[-50%] w-full h-screen sm:w-[95vw] sm:h-[95vh] lg:min-w-190 max-w-7xl sm:rounded-md p-2 sm:border border-(--text)/50 bg-(--background) shadow-2xl"
     >
       {/* Кнопка закрытия */}
       <button
         type="button"
         onClick={close}
         aria-label="Закрыть"
-        className="absolute right-3 top-3 md:right-8 md:top-4 z-10 p-1 rounded-full bg-(--background)/80 text-(--text-muted) hover:text-(--text) transition-colors"
+        className="absolute right-3 top-3  z-10 p-1 rounded-full bg-(--background)/80 text-(--text-muted) hover:text-(--text) transition-colors"
       >
         <X size={22} />
       </button>
 
-      {/* Скроллящийся контент — занимает всё оставшееся место */}
-      <div className="flex-1 overflow-y-auto p-2">
-        <div className="flex flex-col md:flex-row gap-3 md:gap-4">
-          <Image
-            src={product.image}
-            width={292}
-            height={292}
-            alt={product.title}
-            className="rounded-xl w-full h-full max-w-72 mx-auto md:mx-0  md:w-56 lg:w-72  sm:h-52 md:h-56 lg:h-72 object-cover shrink-0"
-            draggable={false}
-          />
+      <div className="flex flex-col md:flex-row gap-1 md:gap-4 md:border-b-(--text)/50 md:border-b md:pb-4">
+        <Image
+          src={product.image}
+          width={292}
+          height={292}
+          alt={product.title}
+          className="rounded max-w-72 mx-auto sm:mx-0"
+          draggable={false}
+        />
 
-          <div className="flex flex-col gap-1 lg:gap-3 flex-1 min-w-0">
-            <h2 className="text-lg sm:text-xl md:text-3xl lg:text-4xl text-(--text) font-medium line-clamp-2">
+        <div className="flex flex-col md:gap-3 flex-1 min-w-0">
+          <div className="flex justify-between gap-3 pb-2 md:pb-0 border-b border-(--text)/50 md:border-0 md:justify-start">
+            <h2 className="text-xl md:text-3xl lg:text-3xl text-(--text) font-medium">
               {product.title}
             </h2>
 
             <p className="text-xl md:text-2xl lg:text-3xl text-(--btn-color) font-semibold">
               {product.price} ₽
             </p>
-
-            <p className="text-xs md:text-sm text-(--text-muted)">
-              Категория: {product.category}
-            </p>
-
-            {/* Бейджи */}
-            <div className="flex flex-wrap gap-2">
-              {product.badge && (
-                <span className="inline-block px-3 py-1 rounded-full text-xs bg-(--btn-color)/20 text-(--btn-color) border border-(--btn-color)/40">
-                  {product.badge}
-                </span>
-              )}
-
-              {product.new && (
-                <span className="inline-block px-3 py-1 rounded-full text-xs bg-green-500/20 text-green-400 border border-green-500/40">
-                  Новинка
-                </span>
-              )}
-
-              {product.action && (
-                <span className="inline-block px-3 py-1 rounded-full text-xs bg-red-500/20 text-red-400 border border-red-500/40">
-                  Акция
-                </span>
-              )}
-            </div>
-
-            {/* Описание */}
-            <div className="flex flex-col gap-1 mt-1 md:mt-2">
-              <h3 className="text-sm md:text-base lg:text-lg text-(--text) font-medium">
-                Описание
-              </h3>
-              <p className="text-xs sm:text-sm md:text-base text-(--text-muted) leading-relaxed">
-                Ароматная пицца на тонком тесте с сочной начинкой. Готовится в
-                печи при высокой температуре, подаётся горячей. Отлично подходит
-                для ужина в кругу семьи или дружеской компании. Сочетается с
-                фирменными соусами и холодными напитками.
-              </p>
-            </div>
           </div>
-        </div>
 
-        {/* Состав */}
-        <div className="flex flex-col gap-1 mt-3 md:mt-4">
-          <h3 className="text-sm md:text-base lg:text-2xl text-(--text) font-medium">
-            Состав
-          </h3>
-          <p className="text-xs sm:text-sm md:text-base text-(--text-muted) leading-relaxed">
-            Пшеничная мука, вода, томатный соус, сыр моцарелла, пепперони,
-            ветчина, шампиньоны, сладкий перец, красный лук, оливковое масло,
-            соль, сахар, дрожжи, специи и пряности.
-          </p>
-        </div>
+          {/* Бейджи */}
+          <div className="flex flex-wrap gap-2 mt-3 ">
+            {product.badge && (
+              <span className="inline-block px-3 py-1 rounded-full text-xs bg-(--btn-color)/20 text-(--btn-color) border border-(--btn-color)/40">
+                {product.badge}
+              </span>
+            )}
 
-        {/* Похожие товары */}
-        {similar.length > 0 && (
-          <div className="mt-4 md:mt-6">
-            <h3 className="text-sm md:text-base lg:text-2xl text-(--text) font-medium mb-2 md:mb-3">
-              Попробуйте эти позиции
+            {product.new && (
+              <span className="inline-block px-3 py-1 rounded-full text-xs bg-green-500/20 text-green-400 border border-green-500/40">
+                Новинка
+              </span>
+            )}
+
+            {product.action && (
+              <span className="inline-block px-3 py-1 rounded-full text-xs bg-red-500/20 text-red-400 border border-red-500/40">
+                Акция
+              </span>
+            )}
+
+            <AnimatePresence mode="wait" initial={false}>
+              {quantity >= 1 ? (
+                <motion.div
+                  key="counter-detailproduct"
+                  layout="position"
+                  initial={{ opacity: 0}}
+                  animate={{ opacity: 1}}
+                  exit={{ opacity: 0}}
+                  transition={{ duration: 0.2 }}
+                  className="flex h-8 relative gap-4"
+                >
+              
+                  <div className="border border-(--btn-color) bg-(--btn-color)/10 rounded px-1.5 md:px-2 flex items-center justify-between gap-1 md:gap-2 w-30">
+                    <button
+                      type="button"
+                      onClick={() => addToCart(product, "plus")}
+                      className="cursor-pointer flex justify-center items-center p-1 text-(--green) w-8"
+                    >
+                      <Plus size={18} />
+                    </button>
+                    <motion.p
+                      key={quantity}
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.15 }}
+                      className="text-(--btn-color) text-xl h-full"
+                    >
+                      {quantity}
+                    </motion.p>
+                    <button
+                      type="button"
+                      onClick={() => addToCart(product, "minus")}
+                      className="cursor-pointer flex justify-center items-center w-8"
+                    >
+                      <Minus size={18} className="text-red-500/60" />
+                    </button>
+                  </div>
+                </motion.div>
+              ) : (
+                <motion.button
+                  key="add"
+                  layout="position"
+                  initial={{ opacity: 0}}
+                  animate={{ opacity: 1}}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.2 }}
+                  type="button"
+                  onClick={() => addToCart(product, "plus")}
+                  className="cursor-pointer h-8 border text-sm md:text-base text-(--text-muted) hover:bg-(--btn-color)/60 transition-colors font-bold border-(--btn-color) rounded w-30"
+                >
+                  Добавить
+                </motion.button>
+              )}
+            </AnimatePresence>
+          </div>
+
+          <div className="flex flex-col md:flex-1 md:justify-end gap-1 mt-2 md:mt-4">
+            <h3 className="text-sm md:text-base lg:text-2xl text-(--text) font-medium">
+              Состав
             </h3>
-            <ProductSlider products={similar} />
+            <p className="text-[10px] sm:text-[12px] md:text-[14px] text-(--text-muted)">
+              Пшеничная мука, вода, томатный соус, сыр моцарелла, пепперони,
+              ветчина, шампиньоны, сладкий перец, красный лук, оливковое масло,
+              соль, сахар, дрожжи, специи и пряности.
+            </p>
           </div>
-        )}
+        </div>
       </div>
+
+      {/* Состав */}
+
+      {/* Похожие товары */}
+      {similar.length > 0 && (
+        <div className="mt-2 md:mt-6 md:pb-10 border-t border-(--text)/50 md:border-t-0">
+          <h3 className="text-sm md:text-xl lg:text-2xl text-(--text) font-medium my-2  md:mb-10">
+            Попробуйте эти позиции
+          </h3>
+          <ProductSlider products={similar} />
+        </div>
+      )}
     </div>
   );
 }

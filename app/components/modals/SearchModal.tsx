@@ -41,7 +41,7 @@ export default function SearchModal() {
   };
 
   return (
-    <div className="pt-20 flex justify-center relative">
+    <div className="pt-20 w-full flex justify-center">
       <div
         className="flex flex-col w-full max-w-2xl max-h-[80vh] rounded-lg border border-(--text)/50 bg-(--background) overflow-hidden shadow-2xl"
         onClick={(e) => e.stopPropagation()}

@@ -41,9 +41,10 @@ export default function ProductSlider({
       breakpoints={{
         0: { slidesPerView: 1.5, spaceBetween: 5 },
         500: { slidesPerView: 2, spaceBetween: 16 },
-        700: { slidesPerView: 3, spaceBetween: 20 },
-        800: { slidesPerView: 3.5, spaceBetween: 14 },
-        1500: { slidesPerView: 4.5, spaceBetween: 24 },
+        640: { slidesPerView: 2.5, spaceBetween: 16 },
+        768: { slidesPerView: 3, spaceBetween: 14 },
+        1000: { slidesPerView: 4, spaceBetween: 18 },
+        1500: { slidesPerView: 4.5, spaceBetween: 20 },
       }}
       loop={shouldLoop}
       navigation

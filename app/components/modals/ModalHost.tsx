@@ -47,9 +47,7 @@ export default function ModalHost() {
       role="dialog"
       aria-modal="true"
     >
-       <div className="w-full h-full flex items-center justify-center">
         {content}
-       </div>
     </div>
   );
 }
