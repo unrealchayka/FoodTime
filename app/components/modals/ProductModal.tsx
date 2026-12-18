@@ -47,7 +47,7 @@ export default function ProductModal({ productId }: ProductModalProps) {
   return (
     <div
       onClick={(e) => e.stopPropagation()}
-      className="fixed flex flex-col justify-between top-[50%] overflow-y-auto left-[50%] z-100 translate-[-50%] w-full h-screen sm:w-[95vw] sm:h-[95vh] lg:min-w-190 max-w-7xl sm:rounded-md p-2 sm:border border-(--text)/50 bg-(--background) shadow-2xl"
+      className="fixed inset-0 flex flex-col justify-between top-[50%] overflow-y-auto left-[50%] z-100 translate-[-50%] w-full h-dvh sm:w-[95vw] sm:h-[95vh] lg:min-w-190 max-w-7xl sm:rounded-md p-2 sm:border border-(--text)/50 bg-(--background) shadow-2xl"
     >
       {/* Кнопка закрытия */}
       <button
