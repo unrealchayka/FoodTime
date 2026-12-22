@@ -2,36 +2,36 @@ import type { Product } from "../types/PizzaProduct";
 
 export const PizzaProduct: Product[] = [
   // ==================== ПИЦЦЫ ====================
-  {
-    id: "11eb08c8b0b289f29ebdc9f08a2c42d0",
-    title: "Нежный лосось",
-    image: "/dodo/001_Нежный_лосось.jpg",
-    price: 565,
-    category: "pizza",
-  },
-  {
-    id: "11f1bbdcafb00d5d48af7223739219f0",
-    title: "Дзинки-пицца",
-    image: "/dodo/002_Дзинки-пицца.jpg",
-    price: 865,
-    category: "pizza",
-  },
-  {
-    id: "11ebc74f8b5963217bb5645371d2db40",
-    title: "Чикен бомбони",
-    image: "/dodo/003_Чикен_бомбони.jpg",
-    price: 399,
-    category: "pizza",
-  },
-  {
-    id: "11f1cb88899129217d2d95ea5f9de490",
-    title: "Буба Пепперони Фреш",
-    image: "/dodo/004_Буба_Пепперони_Фреш.png",
-    price: 649,
-    category: "pizza",
-    action: true,
-    badge: "давай играть",
-  },
+  // {
+  //   id: "11eb08c8b0b289f29ebdc9f08a2c42d0",
+  //   title: "Нежный лосось",
+  //   image: "/dodo/001_Нежный_лосось.jpg",
+  //   price: 565,
+  //   category: "pizza",
+  // },
+  // {
+  //   id: "11f1bbdcafb00d5d48af7223739219f0",
+  //   title: "Дзинки-пицца",
+  //   image: "/dodo/002_Дзинки-пицца.jpg",
+  //   price: 865,
+  //   category: "pizza",
+  // },
+  // {
+  //   id: "11ebc74f8b5963217bb5645371d2db40",
+  //   title: "Чикен бомбони",
+  //   image: "/dodo/003_Чикен_бомбони.jpg",
+  //   price: 399,
+  //   category: "pizza",
+  // },
+  // {
+  //   id: "11f1cb88899129217d2d95ea5f9de490",
+  //   title: "Буба Пепперони Фреш",
+  //   image: "/dodo/004_Буба_Пепперони_Фреш.png",
+  //   price: 649,
+  //   category: "pizza",
+  //   action: true,
+  //   badge: "давай играть",
+  // },
   {
     id: "000d3a240c71be9a11e719be2a90e82d",
     title: "Мясная",

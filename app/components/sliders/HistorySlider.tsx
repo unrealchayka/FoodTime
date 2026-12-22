@@ -43,20 +43,16 @@ export default function HistorySlider({ products, paginationEl }: Props) {
     >
       {products.slice(0, 10).map((product) => (
         <SwiperSlide key={product.id}>
-          <div className="bg-(--background-second) py-15 rounded-xl overflow-hidden">
-            <div className="h-48 w-full relative">
-              <Image
-                src={product.image}
-                alt={product.title}
-                fill
-                sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, (max-width: 1280px) 33vw, 25vw"
-                className="object-cover rounded-lg"
-              />
-            </div>
-            <div className="p-3 text-center">
-              <p className="text-(--text) truncate">{product.title}</p>
-              <p className="text-(--btn-color)">{product.price}</p>
-            </div>
+          <div className="bg-(--background-second) flex flex-col justify-center items-center md:py-15 rounded-xl overflow-hidden">
+            <Image
+              src={product.image}
+              alt={product.title}
+              width={292}
+              height={292}
+              className="object-cover rounded-lg ml-2"
+            />
+              <p className="text-(--text) truncate font-medium">{product.title}</p>
+              <p className="text-(--btn-color) text-2xl font-bold">{product.price}</p>
           </div>
         </SwiperSlide>
       ))}

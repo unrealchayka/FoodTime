@@ -33,7 +33,7 @@ export default function CartItem(product: Product) {
           placeholder="Order note..."
         />
         <div className="text-2xl">{product.quantity}</div>
-        <div className="border border-(--text-muted) bg-(--text)/40 rounded px-2 flex items-center gap-2">
+        <div className=" flex items-center justify-center gap-2">
           <button
             type="button"
             onClick={() => addToCart(product, "plus")}

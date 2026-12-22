@@ -41,9 +41,9 @@ export default function SearchModal() {
   };
 
   return (
-    <div className="pt-20 w-full flex justify-center">
+    <div className="sm:pt-[10dvh] w-full flex justify-center">
       <div
-        className="flex flex-col w-full max-w-2xl max-h-[80vh] rounded-lg border border-(--text)/50 bg-(--background) overflow-hidden shadow-2xl"
+        className="flex flex-col w-full max-w-2xl max-h-dvh sm:max-h-[80dvh] sm:rounded-lg border border-(--text)/50 bg-(--background) overflow-hidden shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Шапка: не скроллится */}

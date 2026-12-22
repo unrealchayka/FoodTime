@@ -47,7 +47,7 @@ export default function ProductModal({ productId }: ProductModalProps) {
   return (
     <div
       onClick={(e) => e.stopPropagation()}
-      className="fixed inset-0 flex flex-col justify-between top-[50%] overflow-y-auto left-[50%] z-100 translate-[-50%] w-full h-dvh sm:w-[95vw] sm:h-[95vh] lg:min-w-190 max-w-7xl sm:rounded-md p-2 sm:border border-(--text)/50 bg-(--background) shadow-2xl"
+      className="fixed inset-0 flex flex-col justify-between top-[50%] overflow-y-auto left-[50%] z-100 translate-[-50%] w-full h-dvh sm:p-5 sm:w-[95vw] sm:h-[95vh] lg:min-w-190 max-w-7xl sm:rounded-md p-2 sm:border border-(--text)/50 bg-(--background) shadow-2xl"
     >
       {/* Кнопка закрытия */}
       <button
@@ -82,36 +82,17 @@ export default function ProductModal({ productId }: ProductModalProps) {
 
           {/* Бейджи */}
           <div className="flex flex-wrap gap-2 mt-3 ">
-            {product.badge && (
-              <span className="inline-block px-3 py-1 rounded-full text-xs bg-(--btn-color)/20 text-(--btn-color) border border-(--btn-color)/40">
-                {product.badge}
-              </span>
-            )}
-
-            {product.new && (
-              <span className="inline-block px-3 py-1 rounded-full text-xs bg-green-500/20 text-green-400 border border-green-500/40">
-                Новинка
-              </span>
-            )}
-
-            {product.action && (
-              <span className="inline-block px-3 py-1 rounded-full text-xs bg-red-500/20 text-red-400 border border-red-500/40">
-                Акция
-              </span>
-            )}
-
             <AnimatePresence mode="wait" initial={false}>
               {quantity >= 1 ? (
                 <motion.div
                   key="counter-detailproduct"
                   layout="position"
-                  initial={{ opacity: 0}}
-                  animate={{ opacity: 1}}
-                  exit={{ opacity: 0}}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
                   transition={{ duration: 0.2 }}
                   className="flex h-8 relative gap-4"
                 >
-              
                   <div className="border border-(--btn-color) bg-(--btn-color)/10 rounded px-1.5 md:px-2 flex items-center justify-between gap-1 md:gap-2 w-30">
                     <button
                       type="button"
@@ -143,8 +124,8 @@ export default function ProductModal({ productId }: ProductModalProps) {
                 <motion.button
                   key="add"
                   layout="position"
-                  initial={{ opacity: 0}}
-                  animate={{ opacity: 1}}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.2 }}
                   type="button"
@@ -155,6 +136,23 @@ export default function ProductModal({ productId }: ProductModalProps) {
                 </motion.button>
               )}
             </AnimatePresence>
+            {product.badge && (
+              <span className="inline-block capitalize px-3 py-1 rounded-full bg-(--btn-color)/20 text-(--btn-color) border border-(--btn-color)/40">
+                {product.badge}
+              </span>
+            )}
+
+            {product.new && (
+              <span className="inline-block text-center px-3 py-1 rounded-full  bg-green-500/20 text-green-400 border border-green-500/40">
+                Новинка
+              </span>
+            )}
+
+            {product.action && (
+              <span className="inline-block px-3 py-1 rounded-full  bg-red-500/20 text-red-400 border border-red-500/40">
+                Акция
+              </span>
+            )}
           </div>
 
           <div className="flex flex-col md:flex-1 md:justify-end gap-1 mt-2 md:mt-4">

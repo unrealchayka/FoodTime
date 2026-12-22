@@ -10,7 +10,7 @@ export default function Cart() {
   const asideOrder = useOrderBtnStore((state) => state.toggle);
 
   return (
-    <motion.div className="w-full z-5 h-screen bg-(--background-second) right-0 p-4 text-(--text) border-r border-white/20 rounded-l-[20px]">
+    <motion.div className="w-full z-5 h-dvh bg-(--background-second) right-0 p-4 text-(--text) border-r border-white/20 rounded-l-[20px]">
       <div className="flex flex-col justify-between h-full">
         <div className="pb-5">
           <div>
